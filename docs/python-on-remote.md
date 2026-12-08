@@ -37,7 +37,13 @@ tmux new -s python-job
 Inside the session, run:
 ```bash
 cd ~/project
-.venv/bin/python script.py
+source .venv/bin/activate
+python script.py
 ```
 
 Press **Ctrl+B**, then **D** to detach. After reconnecting over SSH, run `tmux attach -t python-job` to return to the session.
+
+To close the session and stop the script running inside it:
+```
+tmux kill-session -t python-job
+```
